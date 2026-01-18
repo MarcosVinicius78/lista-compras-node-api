@@ -1,0 +1,44 @@
+openapi: '3.0.2'
+info:
+  title: Lista de Compras Node API
+  version: '1.0'
+paths:
+  /produtos:
+    get:
+      tags:
+        - /produtos
+      description: >-
+        Recupera uma lista de produtos
+
+      responses:
+        '200':
+          description: Lista de produtos recuperada com sucesso.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListaProdutos'  
+
+servers:
+  - url: '/api/v1'
+components:
+  schemas:
+    UUID:
+      type: string
+      pattern: '^[0-9a-fA-F]{24}$'
+
+    Produto:
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        nome:
+          type: string
+
+      required:
+        - 'id'
+        - 'nome'
+
+    ListaProdutos:
+      type: array
+      items:
+        $ref: '#/components/schemas/Produto'
+            

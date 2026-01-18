@@ -1,0 +1,58 @@
+{
+  "name": "lista-compras-node-api",
+  "version": "1.0.0",
+  "description": "Projeto Lista de Compras",
+  "main": "index.js",
+  "scripts": {
+    "dev:server": "nodemon",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:ui": "vitest --ui",
+    "test:verbose": "vitest --reporter verbose"
+  },
+  "keywords": [
+    "Lista e Histórico de Compras",
+    "API",
+    "REST",
+    "node",
+    "typescript"
+  ],
+  "author": "Diego Armando",
+  "license": "ISC",
+  "devDependencies": {
+    "@faker-js/faker": "^9.9.0",
+    "@types/bcrypt": "^6.0.0",
+    "@types/compression": "^1.8.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/js-yaml": "^4.0.9",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/morgan": "^1.9.10",
+    "@types/node": "^24.3.0",
+    "@types/supertest": "^6.0.3",
+    "@types/swagger-ui-express": "^4.1.8",
+    "@vitest/ui": "^3.2.4",
+    "nodemon": "^3.1.10",
+    "sucrase": "^3.35.0",
+    "supertest": "^7.1.4",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4",
+    "vitest-mock-extended": "^3.1.0"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "js-yaml": "^4.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.1",
+    "swagger-ui-express": "^5.0.1",
+    "winston": "^3.17.0",
+    "zod": "^4.0.17",
+    "zod-validation-error": "^4.0.1"
+  }
+}

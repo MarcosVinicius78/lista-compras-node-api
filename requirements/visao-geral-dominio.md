@@ -1,0 +1,3 @@
+O Sistema de Gerenciamento de Listas e Histórico de Compras tem como propósito apoiar usuários na organização de compras de produtos de uso pessoal e cotidiano, bem como no acompanhamento sistemático da variação de preços e promoções praticadas por diferentes estabelecimentos comerciais. 
+
+O sistema visa subsidiar a tomada de decisão do usuário quanto ao melhor momento, local e forma de compra, com base em registros históricos estruturados.

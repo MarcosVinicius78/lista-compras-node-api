@@ -1,0 +1,7 @@
+[2026.01.18 10:32:51 AM][lista-compras-node-api] 🔵 Inicializando a API....🚀
+[2026.01.18 10:32:51 AM][lista-compras-node-api] 🟢 Carregando variáveis de ambiente do arquivo .env
+[2026.01.18 10:32:51 AM][lista-compras-node-api] 🔵 C:\Users\marco\Documents\projetos\faculdade\lista-compras-node-api-v1.0.0\lista-compras-node-api\src\main\presentation\http\rest\api.v1.yaml
+[2026.01.18 10:32:51 AM][lista-compras-node-api] 🟢 Documentação da API - em http://localhost:3000/documentacao
+[2026.01.18 10:32:51 AM][lista-compras-node-api] 🟢 Aplicação Express Instanciada e Configurada
+[2026.01.18 10:32:51 AM][lista-compras-node-api] 🟢 Servidor HTTP Instanciado e Configurado
+[2026.01.18 10:32:51 AM][lista-compras-node-api] 🟢 Servidor HTTP Pronto e Ouvindo em http://localhost:3000

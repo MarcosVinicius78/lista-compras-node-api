@@ -1,0 +1,104 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  CLIENTE
+}
+
+model Usuario {
+  id        String   @id @default(uuid())
+  nome      String
+  email     String   @unique
+  senha     String
+  role      Role     @default(CLIENTE)
+  createdAt DateTime @default(now())
+
+  listas    ListaCompra[]
+  compras   Compra[]
+}
+
+model Loja {
+  id        String   @id @default(uuid())
+  nome      String
+  endereco  String?
+  createdAt DateTime @default(now())
+
+  compras   Compra[]
+}
+
+model Categoria {
+  id        String   @id @default(uuid())
+  nome      String   @unique
+  createdAt DateTime @default(now())
+
+  produtos  Produto[]
+}
+
+model Produto {
+  id          String   @id @default(uuid())
+  nome        String
+  categoriaId String
+  createdAt   DateTime @default(now())
+
+  categoria   Categoria @relation(fields: [categoriaId], references: [id])
+  itensLista  ItemLista[]
+  itensCompra ItemCompra[]
+}
+
+model ListaCompra {
+  id        String   @id @default(uuid())
+  usuarioId String
+  nome      String
+  createdAt DateTime @default(now())
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id])
+  itens   ItemLista[]
+}
+
+model ItemLista {
+  id           String   @id @default(uuid())
+  listaId      String
+  produtoId    String
+  quantidade   Int
+  observacao   String?
+
+  lista   ListaCompra @relation(fields: [listaId], references: [id])
+  produto Produto     @relation(fields: [produtoId], references: [id])
+}
+
+model Compra {
+  id        String   @id @default(uuid())
+  usuarioId String
+  lojaId    String
+  data      DateTime @default(now())
+  total     Decimal  @db.Decimal(10,2)
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id])
+  loja    Loja    @relation(fields: [lojaId], references: [id])
+
+  itens   ItemCompra[]
+}
+
+model ItemCompra {
+  id         String   @id @default(uuid())
+  compraId  String
+  produtoId String
+  quantidade Int
+  precoUnit Decimal @db.Decimal(10,2)
+
+  compra  Compra  @relation(fields: [compraId], references: [id])
+  produto Produto @relation(fields: [produtoId], references: [id])
+}
